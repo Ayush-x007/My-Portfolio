@@ -13,6 +13,6 @@ Hi, I'm Ayush, a passionate Web Designer. This repository contains the source co
 ## 💼 Open to Work (Hire Me!)
 I am currently available for freelance projects and full-time roles. If you are looking for a web designer who bridges the gap between aesthetics and technical functionality, let's connect! 
 
-* **Portfolio Live Link:** https://github.com/Ayush-x007
+* **Portfolio Live Link:** https://ayush-x007.github.io/My-Portfolio
 * **Email:** ayushmantripathy2021@gmail.com
 * **LinkedIn:** https://linkedin.com/in/in/ayushman-tripathy-9159b5330

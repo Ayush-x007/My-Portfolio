@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#04100c">
+    <meta name="description" content="Ayush is a web designer who blends creativity with functionality to craft visually stunning, user-friendly, responsive websites.">
+    <title>Ayush | Web Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+
+    <!-- Atmosphere: drifting embers, the moon, cursor glow, grain -->
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="moon" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Screen-change wipe -->
+    <div class="wipe" id="wipe" aria-hidden="true"><span class="wipe-label" id="wipeLabel"></span></div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate" hidden>
+        <button type="button" class="lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <img id="lbImg" src="" alt="">
+    </div>
+
+    <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+        <div class="reader-panel">
+            <button type="button" class="lb-close" id="readerClose" aria-label="Close article"><i class="fa-solid fa-xmark"></i></button>
+            <p class="post-meta" id="readerMeta"></p>
+            <h2 id="readerTitle"></h2>
+            <div class="reader-body" id="readerBody"></div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <a href="#home" class="logo" data-go="home" aria-label="Ayush, home">Ayush</a>
+
+        <nav class="nav" id="nav" aria-label="Main">
+            <span class="nav-pill" aria-hidden="true"></span>
+            <a href="#home" data-go="home">Home</a>
+            <a href="#projects" data-go="projects">Projects</a>
+            <a href="#skills" data-go="skills">Skills</a>
+            <a href="#education" data-go="education">Education</a>
+            <a href="#blogs" data-go="blogs">Blogs</a>
+            <a href="#contact" data-go="contact">Contact Me</a>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="drawer" id="drawer" aria-hidden="true">
+        <nav aria-label="Mobile">
+            <a href="#home" data-go="home">Home</a>
+            <a href="#projects" data-go="projects">Projects</a>
+            <a href="#skills" data-go="skills">Skills</a>
+            <a href="#education" data-go="education">Education</a>
+            <a href="#blogs" data-go="blogs">Blogs</a>
+            <a href="#contact" data-go="contact">Contact Me</a>
+        </nav>
+    </div>
+
+    <main id="stage">
+
+        <!-- ============ HOME ============ -->
+        <section class="screen active" id="home" data-title="Home" aria-labelledby="home-title">
+            <div class="screen-inner home">
+                <div class="home-content">
+                    <h1 id="home-title" aria-label="Hi, It's Ayush">
+                        <span class="hi" aria-hidden="true">Hi, It's</span>
+                        <span class="name" aria-hidden="true" data-split>Ayush</span>
+                    </h1>
+                    <h3 class="role">I'm a <span class="typed" id="typed" data-text="Web Designer"></span><i class="caret" aria-hidden="true"></i></h3>
+                    <ul class="facts" aria-label="Quick facts">
+                        <li><i class="fa-solid fa-graduation-cap"></i> B.Tech CSE, GIET</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Bhubaneswar, Odisha</li>
+                    </ul>
+                    <p class="intro">I’m a designer who blends creativity with functionality to craft visually stunning and user-friendly websites. My approach is all about understanding your vision and translating it into a digital experience that captivates your audience. I specialize in responsive design, ensuring that your site looks great on any device, and I love experimenting with innovative layouts and interactive elements that keep users engaged. Let’s collaborate to bring your ideas to life and create a digital presence that truly stands out!</p>
+
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/ayushman-tripathy-9159b5330?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" aria-label="LinkedIn" data-magnetic><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/Ayush-x007" target="_blank" rel="noopener" aria-label="GitHub" data-magnetic><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="X" data-magnetic><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/_aayush_x007?igsh=cjNmYWRyeWt1NnN1" target="_blank" rel="noopener" aria-label="Instagram" data-magnetic><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+
+                    <div class="cta-row">
+                        <a href="#contact" class="btn" data-go="contact" data-magnetic><span>Hire me</span></a>
+                        <a href="assets/Ayushman-Tripathy-Resume.pdf" class="btn solid" download="Ayushman-Tripathy-Resume.pdf" data-magnetic><span><i class="fa-solid fa-download"></i> Resume</span></a>
+                    </div>
+                </div>
+
+                <div class="portrait" id="portrait">
+                    <div class="portrait-ring ring-a"></div>
+                    <div class="portrait-ring ring-b"></div>
+                    <div class="portrait-frame">
+                        <img src="assets/ayushman.png" alt="Ayushman Tripathy" width="823" height="1089" fetchpriority="high">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section class="screen" id="projects" data-title="Projects" aria-labelledby="projects-title">
+            <div class="screen-inner">
+                <h2 class="screen-title" id="projects-title"><span class="mask"><span>My project</span></span></h2>
+
+                <div class="project-grid">
+                    <article class="project-card" data-tilt>
+                        <div class="project-image"><img src="assets/proj-attendance.webp" alt="College Attendance App cover" loading="lazy"></div>
+                        <div class="project-body">
+                            <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>PostgreSQL</li></ul>
+                            <h3>College Attendance App</h3>
+                            <p>A cross-platform mobile app that makes logging and monitoring college attendance quick and error-free. Records sync in real time to a Supabase PostgreSQL backend, and one Flutter codebase runs on both Android and iOS with a clean interface built for educators and administrators.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/Ayush-x007/College-Attendence-App/releases/latest" target="_blank" rel="noopener">Download APK</a>
+                                <a href="https://github.com/Ayush-x007/College-Attendence-App" target="_blank" rel="noopener" class="ghost">Code source</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-tilt>
+                        <div class="project-image"><img src="assets/proj-datamaster.webp" alt="DataMaster AI screenshot" loading="lazy"></div>
+                        <div class="project-body">
+                            <ul class="tags"><li>Python</li><li>Flask</li><li>Pandas</li><li>OCR API</li><li>Tailwind CSS</li></ul>
+                            <h3>DataMaster AI</h3>
+                            <p>A full-stack web app that removes manual data entry. It reads images, scanned documents and messy spreadsheets with cloud OCR, cleans the result automatically and exports it to 7 formats, or appends it safely to an existing Excel or CSV file. Built with Ashmit Prusty: he handled the backend and AI integration, I built the frontend and deployed it to the cloud.</p>
+                            <div class="project-links">
+                                <a href="https://data-bot-web-h7c4.onrender.com" target="_blank" rel="noopener">Live</a>
+                                <a href="https://github.com/Ayush-x007/Data-bot-web" target="_blank" rel="noopener" class="ghost">Code source</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-tilt>
+                        <div class="project-image"><img src="assets/proj-motion.webp" alt="AI Motion Capture cover" loading="lazy"></div>
+                        <div class="project-body">
+                            <ul class="tags"><li>React</li><li>MediaPipe</li><li>FastAPI</li><li>MongoDB</li><li>three.js</li></ul>
+                            <h3>AI Motion Capture</h3>
+                            <p>Turns a plain webcam recording into a 3D animation. MediaPipe tracks the body in the browser, then a FastAPI backend smooths the data, works out joint rotations with NumPy and SciPy, and exports a .bvh file that plays back in a live three.js preview. A team project.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/ashmitprusty/AI-Motion-Capture" target="_blank" rel="noopener">Code source</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-tilt>
+                        <div class="project-image"><img src="assets/proj-marketpulse.webp" alt="MarketPulse Pro website design cover" loading="lazy"></div>
+                        <div class="project-body">
+                            <ul class="tags"><li>UI/UX</li><li>Figma</li><li>Canva</li><li>Prototyping</li></ul>
+                            <h3>MarketPulse Pro</h3>
+                            <p>End-to-end UI/UX design of a conversion-focused marketing website. Started with competitor analysis and user research, then built high-fidelity wireframes and interactive prototypes tuned for stronger engagement and clearer calls to action.</p>
+                            <div class="project-links">
+                                <a href="https://starlord2083-ayush.my.canva.site/marketpulsepro-com" target="_blank" rel="noopener">View design</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="github-strip" aria-label="GitHub">
+                    <div class="gh-top">
+                        <img class="gh-avatar" src="https://avatars.githubusercontent.com/u/180833488?s=160&v=4" alt="Ayush-x007 on GitHub" width="72" height="72" loading="lazy">
+                        <div class="gh-text">
+                            <h3>Ayush-x007</h3>
+                            <p>Code Alchemist, Problem Solver, Dreamer, Builder of Things That Work.</p>
+                        </div>
+                        <ul class="gh-stats">
+                            <li><b id="ghRepos">13</b><span>repositories</span></li>
+                            <li><b id="ghFollowers">-</b><span>followers</span></li>
+                        </ul>
+                        <a href="https://github.com/Ayush-x007" target="_blank" rel="noopener" class="btn solid" data-magnetic><span><i class="fa-brands fa-github"></i> View GitHub</span></a>
+                    </div>
+                    <div class="gh-more">
+                        <h4>More from my repositories</h4>
+                        <ul>
+                            <li><a href="https://github.com/Ayush-x007/Cognifyz-web-developement-internship-all-tasks" target="_blank" rel="noopener">Cognifyz internship tasks</a></li>
+                            <li><a href="https://github.com/Ayush-x007/Animated-nevigation" target="_blank" rel="noopener">Animated navigation</a></li>
+                            <li><a href="https://github.com/Ayush-x007/feedback-ui-design" target="_blank" rel="noopener">Feedback UI design</a></li>
+                            <li><a href="https://github.com/Ayush-x007/github-profile-search-engine-" target="_blank" rel="noopener">GitHub profile searcher</a></li>
+                            <li><a href="https://github.com/Ayush-x007/Netflix-mobile-nevigation" target="_blank" rel="noopener">Netflix mobile nav</a></li>
+                            <li><a href="https://github.com/Ayush-x007/Theme-clock" target="_blank" rel="noopener">Theme clock</a></li>
+                            <li><a href="https://github.com/Ayush-x007/Notes-app" target="_blank" rel="noopener">Notes app</a></li>
+                            <li><a href="https://github.com/Ayush-x007/Vertical-Slider" target="_blank" rel="noopener">Vertical slider</a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ============ SKILLS ============ -->
+        <section class="screen" id="skills" data-title="Skills" aria-labelledby="skills-title">
+            <div class="screen-inner">
+                <h2 class="screen-title" id="skills-title"><span class="mask"><span>Design and Programming Skills</span></span></h2>
+
+                <div class="skills-cols">
+                    <div class="skills-panel">
+                        <h3>Programming Skills</h3>
+                        <div class="skill" data-level="94">
+                            <div class="skill-head"><span>HTML</span><b class="pct">0%</b></div>
+                            <div class="bar" role="progressbar" aria-label="HTML" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94"><i></i></div>
+                        </div>
+                        <div class="skill" data-level="83">
+                            <div class="skill-head"><span>CSS</span><b class="pct">0%</b></div>
+                            <div class="bar" role="progressbar" aria-label="CSS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83"><i></i></div>
+                        </div>
+                        <div class="skill" data-level="64">
+                            <div class="skill-head"><span>JavaScript</span><b class="pct">0%</b></div>
+                            <div class="bar" role="progressbar" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><i></i></div>
+                        </div>
+                    </div>
+
+                    <div class="skills-panel">
+                        <h3>Designing Skills</h3>
+                        <div class="skill" data-level="82">
+                            <div class="skill-head"><span>Photoshop</span><b class="pct">0%</b></div>
+                            <div class="bar" role="progressbar" aria-label="Photoshop" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><i></i></div>
+                        </div>
+                        <div class="skill" data-level="71">
+                            <div class="skill-head"><span>Premiere Pro</span><b class="pct">0%</b></div>
+                            <div class="bar" role="progressbar" aria-label="Premiere Pro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="71"><i></i></div>
+                        </div>
+                        <div class="skill" data-level="89">
+                            <div class="skill-head"><span>Canva</span><b class="pct">0%</b></div>
+                            <div class="bar" role="progressbar" aria-label="Canva" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89"><i></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toolkit">
+                    <h3>Also in my toolkit</h3>
+                    <div class="toolkit-groups">
+                        <div><h4>Languages</h4><ul class="chips"><li>Java</li><li>Python</li><li>C</li><li>JavaScript</li><li>Dart</li></ul></div>
+                        <div><h4>Frameworks and tools</h4><ul class="chips"><li>React.js / React Native</li><li>Flutter</li><li>Flask</li><li>Supabase</li><li>MySQL</li><li>Git and GitHub</li></ul></div>
+                        <div><h4>Creative</h4><ul class="chips"><li>UI/UX Design</li><li>Figma</li><li>Illustrator</li><li>Lightroom</li><li>Parameter Mod Edit</li></ul></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ EDUCATION ============ -->
+        <section class="screen" id="education" data-title="Education" aria-labelledby="education-title">
+            <div class="screen-inner">
+                <h2 class="screen-title" id="education-title"><span class="mask"><span>Education</span></span></h2>
+
+                <ol class="timeline">
+                    <li class="step">
+                        <span class="dot" aria-hidden="true"></span>
+                        <div class="step-card">
+                            <h3>Matriculation</h3>
+                            <dl>
+                                <div><dt>School</dt><dd>Govt. school</dd></div>
+                                <div><dt>Year of passing</dt><dd>2020</dd></div>
+                                <div><dt>Percentage / CGPA</dt><dd>79%</dd></div>
+                            </dl>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <span class="dot" aria-hidden="true"></span>
+                        <div class="step-card">
+                            <h3>Intermediate</h3>
+                            <dl>
+                                <div><dt>University</dt><dd>OAV</dd></div>
+                                <div><dt>Year of passing</dt><dd>2022</dd></div>
+                                <div><dt>Percentage / CGPA</dt><dd>51%</dd></div>
+                            </dl>
+                        </div>
+                    </li>
+                    <li class="step current">
+                        <span class="dot" aria-hidden="true"></span>
+                        <div class="step-card">
+                            <h3>Bachelor of Technology (B.Tech)</h3>
+                            <dl>
+                                <div><dt>University</dt><dd>GIET</dd></div>
+                                <div><dt>Year of passing</dt><dd>2027</dd></div>
+                                <div><dt>Percentage / CGPA</dt><dd>Pursuing</dd></div>
+                                <div class="wide"><dt>Course</dt>
+                                    <dd class="chips">
+                                        <span>Computer Science</span><span>Data Structure</span><span>Algorithm</span><span>Operating System</span>
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </li>
+                </ol>
+
+                <h3 class="sub-title">Internships and certificates</h3>
+                <div class="intern-grid">
+                    <article class="intern-card">
+                        <button type="button" class="cert-thumb" data-cert="assets/cert-internpe.webp" data-alt="InternPe internship completion certificate" aria-label="View InternPe certificate">
+                            <img src="assets/cert-internpe.webp" alt="" loading="lazy"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span>
+                        </button>
+                        <div class="intern-body">
+                            <h4>Java Programming Intern</h4>
+                            <p class="org">InternPe</p>
+                            <p class="when">1 Oct 2024 to 31 Oct 2024</p>
+                            <p>Built console and GUI based Java applications, with a focus on OOP concepts, clean and scalable code, and problem-solving.</p>
+                        </div>
+                    </article>
+
+                    <article class="intern-card">
+                        <button type="button" class="cert-thumb" data-cert="assets/cert-cognifyz.webp" data-alt="Cognifyz Technologies internship completion certificate" aria-label="View Cognifyz certificate">
+                            <img src="assets/cert-cognifyz.webp" alt="" loading="lazy"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span>
+                        </button>
+                        <div class="intern-body">
+                            <h4>Web Development Intern</h4>
+                            <p class="org">Cognifyz Technologies</p>
+                            <p class="when">Dec 2024 to Jan 2025</p>
+                            <p>Built responsive front-end pages with HTML, CSS and JavaScript, turning design requirements into working, user-friendly features.</p>
+                        </div>
+                    </article>
+
+                    <article class="intern-card">
+                        <button type="button" class="cert-thumb" data-cert="assets/cert-webbocket.webp" data-alt="Web Bocket Software internship certificate of completion" aria-label="View Web Bocket certificate">
+                            <img src="assets/cert-webbocket.webp" alt="" loading="lazy"><span><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span>
+                        </button>
+                        <div class="intern-body">
+                            <h4>Python Programming Intern</h4>
+                            <p class="org">Web Bocket Software Pvt. Ltd.</p>
+                            <p class="when">4 Jun 2025 to 20 Jul 2025</p>
+                            <p>Foundational to intermediate Python for real-world problem-solving, covering Core Python, Django, HTML, CSS and JavaScript.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <h3 class="sub-title">Value addition courses</h3>
+                <div class="vac-grid">
+                    <div class="vac-card"><i class="fa-solid fa-pen-ruler"></i><div><h4>UI/UX Design</h4><p>Turning user needs into intuitive interfaces with Figma and Canva: wireframing and interactive prototyping.</p></div></div>
+                    <div class="vac-card"><i class="fa-brands fa-java"></i><div><h4>Advanced Java</h4><p>Scalable enterprise applications with Eclipse and VS Code, focused on backend architecture and database integration.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ BLOGS ============ -->
+        <section class="screen" id="blogs" data-title="Blogs" aria-labelledby="blogs-title">
+            <div class="screen-inner wide">
+                <div class="title-row">
+                    <h2 class="screen-title" id="blogs-title"><span class="mask"><span>Latest Blogs</span></span></h2>
+                    <div class="arrows">
+                        <button type="button" id="blogPrev" aria-label="Scroll blogs left"><i class="fa-solid fa-arrow-left"></i></button>
+                        <button type="button" id="blogNext" aria-label="Scroll blogs right"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="blog-track" id="blogTrack" tabindex="0" aria-label="Blog posts, scroll horizontally">
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="assets/proj-datamaster.webp" alt="DataMaster AI screenshot" loading="lazy" draggable="false"></div>
+                        <p class="post-meta"><span>Project write-up</span> 3 min read</p>
+                        <h3>How DataMaster AI turns messy files into clean data</h3>
+                        <p>Manual data entry is slow and full of typos. Here is how DataMaster AI reads scans, PDFs and spreadsheets and hands back tidy, export-ready data.</p>
+                        <button type="button" class="read-more" data-post>Read More <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="post-src" hidden>
+                            <p>Copying numbers out of scans, screenshots and half-broken spreadsheets is slow, and every retyped cell is a chance for a mistake. DataMaster AI was built to remove that step: upload a messy file, get a clean table, export it anywhere.</p>
+                            <h4>What goes in</h4>
+                            <p>It accepts images (.png, .jpg), PDFs, Word files, Excel and CSV sheets, JSON and plain text. Flat images are read with the OCR.space API. Large PDFs would normally hit the API's size limits, so a custom PDF slicer quietly splits them into chunks and stitches the results back together.</p>
+                            <h4>The cleaning pass</h4>
+                            <p>Once the text is extracted, the data is scrubbed automatically: empty rows and columns are dropped, the real header row is detected, and illegal XML control characters are removed so they cannot crash an Excel or database export later.</p>
+                            <h4>What comes out</h4>
+                            <ul>
+                                <li>Download as Excel, CSV, JSON, TXT, Word, PDF report or a PNG image, 7 formats in total.</li>
+                                <li>Or use Smart Append to add new rows to the bottom of an existing Excel or CSV file without overwriting what is already there.</li>
+                            </ul>
+                            <h4>Under the hood</h4>
+                            <p>The backend is Python with Flask, Pandas and OpenPyXL, plus PyPDF2, python-docx, fpdf2 and matplotlib for the export formats. The frontend is plain HTML and JavaScript styled with Tailwind CSS, with a 10 MB upload limit and loading states so nobody double-submits.</p>
+                            <h4>My part</h4>
+                            <p>I built the frontend and handled the cloud deployment; Ashmit Prusty built the backend and the AI integration.</p>
+                            <p class="post-links"><a href="https://data-bot-web-h7c4.onrender.com" target="_blank" rel="noopener">Try it live</a> <a href="https://github.com/Ayush-x007/Data-bot-web" target="_blank" rel="noopener">Read the code</a></p>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="assets/proj-attendance.webp" alt="College Attendance App cover" loading="lazy" draggable="false"></div>
+                        <p class="post-meta"><span>Project write-up</span> 2 min read</p>
+                        <h3>Building a college attendance app with Flutter and Supabase</h3>
+                        <p>Taking attendance on paper is tedious and error-prone. This is how one Flutter codebase and a cloud database make it quick on Android and iOS.</p>
+                        <button type="button" class="read-more" data-post>Read More <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="post-src" hidden>
+                            <p>Managing attendance by hand is a tedious job and an easy place for errors to creep in. The College Attendance App replaces it with a simple mobile app for logging and monitoring attendance records.</p>
+                            <h4>Why Flutter</h4>
+                            <p>Flutter (Dart) lets one codebase run smoothly on both Android and iOS, so there is no second app to build and keep in sync. The interface is kept clean and quick to navigate, since teachers and administrators use it in the middle of a busy day.</p>
+                            <h4>Why Supabase</h4>
+                            <p>Records are stored in a Supabase PostgreSQL database, so attendance is synced in real time and always up to date. Updating a student's attendance on one device shows up everywhere.</p>
+                            <h4>What it does</h4>
+                            <ul>
+                                <li>Record and update student attendance instantly.</li>
+                                <li>Securely store and fetch attendance data from the cloud.</li>
+                                <li>Work on Android and iOS from a single codebase.</li>
+                            </ul>
+                            <p>It was built with Android Studio and VS Code, and a ready-to-install Android APK is published on the project's releases page.</p>
+                            <p class="post-links"><a href="https://github.com/Ayush-x007/College-Attendence-App/releases/latest" target="_blank" rel="noopener">Download the APK</a> <a href="https://github.com/Ayush-x007/College-Attendence-App" target="_blank" rel="noopener">Read the code</a></p>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="assets/proj-motion.webp" alt="AI Motion Capture cover" loading="lazy" draggable="false"></div>
+                        <p class="post-meta"><span>Project write-up</span> 3 min read</p>
+                        <h3>From webcam to 3D: how AI Motion Capture works</h3>
+                        <p>Record yourself moving, get a 3D animation file back. A walk through the pipeline, and an honest look at its limits.</p>
+                        <button type="button" class="read-more" data-post>Read More <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="post-src" hidden>
+                            <p>AI Motion Capture is a team project that turns an ordinary webcam recording into a 3D animation. No suit, no special camera.</p>
+                            <h4>The pipeline</h4>
+                            <ul>
+                                <li><b>Capture.</b> A React (Vite) app opens the webcam, tracks the body with MediaPipe right in the browser, draws the skeleton on screen and records the movement.</li>
+                                <li><b>Store.</b> The recording is sent to a FastAPI backend and saved in MongoDB Atlas.</li>
+                                <li><b>Clean.</b> Raw tracking data is noisy, so it is gap-filled, resampled, de-spiked and smoothed with a Kalman filter.</li>
+                                <li><b>Convert.</b> Joint positions become joint rotations (NumPy and SciPy) on a T-pose humanoid rig.</li>
+                                <li><b>Export and preview.</b> The result is written as a .bvh animation file and played back live in the browser with three.js.</li>
+                            </ul>
+                            <h4>Known limits</h4>
+                            <p>MediaPipe gives joint positions only, so there is no forearm or wrist twist, no finger tracking and a single spine segment. Feet are not locked to the floor, so some foot sliding shows up, and moving towards or away from the camera is not recovered. It works best with one person, a fixed camera, good light and the full body in frame.</p>
+                            <p>The repository is hosted on a teammate's account, Ashmit Prusty's.</p>
+                            <p class="post-links"><a href="https://github.com/ashmitprusty/AI-Motion-Capture" target="_blank" rel="noopener">Read the code</a></p>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="assets/proj-marketpulse.webp" alt="MarketPulse Pro website design cover" loading="lazy" draggable="false"></div>
+                        <p class="post-meta"><span>Design process</span> 2 min read</p>
+                        <h3>Designing MarketPulse Pro: from research to prototype</h3>
+                        <p>The steps behind a conversion-focused marketing website, from competitor analysis to an interactive prototype.</p>
+                        <button type="button" class="read-more" data-post>Read More <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="post-src" hidden>
+                            <p>MarketPulse Pro is an end-to-end UI/UX design for a marketing website whose job is to turn visitors into customers.</p>
+                            <h4>1. Research first</h4>
+                            <p>The design started with competitor analysis and user research: what similar sites do well, where they lose people, and what visitors actually need to see before they act.</p>
+                            <h4>2. Wireframes to prototype</h4>
+                            <p>From there came high-fidelity wireframes and interactive prototypes in Figma, so the flow could be clicked through and tested before anything was finalised.</p>
+                            <h4>3. Clear calls to action</h4>
+                            <p>Every page was tuned for engagement and for call-to-action clarity, so a visitor always knows the next step.</p>
+                            <p>The process comes from my UI/UX Value Addition Course, where the focus was turning user needs into intuitive interfaces with Figma and Canva through user-centred design, wireframing and prototyping. The finished design is published as a Canva site.</p>
+                            <p class="post-links"><a href="https://starlord2083-ayush.my.canva.site/marketpulsepro-com" target="_blank" rel="noopener">View the design</a></p>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-img"><img src="assets/blog-internships.webp" alt="Internships cover" loading="lazy" draggable="false"></div>
+                        <p class="post-meta"><span>Journey</span> 2 min read</p>
+                        <h3>Three internships, three stacks</h3>
+                        <p>Java, front-end web and Python: what each internship covered, and where the certificates and code live.</p>
+                        <button type="button" class="read-more" data-post>Read More <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="post-src" hidden>
+                            <p>Over about nine months I completed three internships, each in a different part of software development.</p>
+                            <h4>Java at InternPe (October 2024)</h4>
+                            <p>A month working on Java programming, with a focus on object-oriented concepts and building console and GUI based applications with clean, scalable code.</p>
+                            <h4>Web development at Cognifyz Technologies (December 2024 to January 2025)</h4>
+                            <p>Building responsive front-end pages with HTML, CSS and JavaScript. The completion certificate highlights dedication, a strong desire to learn, coordination, communication and attention to detail. The tasks I completed are collected in a GitHub repository.</p>
+                            <h4>Python at Web Bocket Software (4 June to 20 July 2025)</h4>
+                            <p>A course-style internship covering foundational to intermediate Python for real-world problem-solving: Core Python, Django, HTML, CSS and JavaScript.</p>
+                            <p>You can see all three certificates on the Education screen.</p>
+                            <p class="post-links"><a href="https://github.com/Ayush-x007/Cognifyz-web-developement-internship-all-tasks" target="_blank" rel="noopener">Cognifyz tasks on GitHub</a></p>
+                        </div>
+                    </article>
+                </div>
+                <div class="track-progress" aria-hidden="true"><i id="trackBar"></i></div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="screen" id="contact" data-title="Contact Me" aria-labelledby="contact-title">
+            <div class="screen-inner">
+                <h2 class="screen-title" id="contact-title"><span class="mask"><span>Contact Me</span></span></h2>
+
+                <div class="contact-layout">
+                    <div class="contact-side">
+                        <p class="showcase">Let's chat.<br>Tell me about your<br>project</p>
+                        <p class="showcase-sub">Let's create something together 🤟🏻</p>
+
+                        <a href="assets/Ayushman-Tripathy-Resume.pdf" class="btn solid resume-btn" download="Ayushman-Tripathy-Resume.pdf"><span><i class="fa-solid fa-download"></i> Download my resume</span></a>
+
+                        <div class="mail-card">
+                            <img src="assets/mail.png" alt="" loading="lazy">
+                            <div>
+                                <h3>Mail me at</h3>
+                                <a href="mailto:ayushmantripathy2021@gmail.com">ayushmantripathy2021@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="form" class="contact-card" novalidate>
+                        <div class="field">
+                            <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required>
+                            <label for="name">Name</label>
+                        </div>
+                        <div class="field">
+                            <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required>
+                            <label for="email">Email</label>
+                        </div>
+                        <div class="field">
+                            <textarea id="message" name="message" placeholder=" " rows="5" required></textarea>
+                            <label for="message">Message</label>
+                        </div>
+                        <button type="submit" id="button" class="btn"><span>Send message 🚀</span></button>
+                        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span class="year">2024</span> Ayushman Tripathy. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>if (window.emailjs) emailjs.init('keK2DFhsg6Q8VVz8x');</script>
+    <script src="js/main.js"></script>
+</body>
+</html>

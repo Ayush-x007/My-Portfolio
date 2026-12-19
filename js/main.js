@@ -471,7 +471,7 @@
     function repoTags(repo) {
         const seen = new Set();
         const out = [];
-        [(repo.language || []).map(t => t.replace(/-/g, ' '))].forEach(t => {
+        [repo.language, ...(repo.topics || []).map(t => t.replace(/-/g, ' '))].forEach(t => {
             if (!t) return;
             const k = t.toLowerCase();
             if (seen.has(k)) return;
@@ -530,7 +530,7 @@
             projectGrid.appendChild(el('p', { class: 'project-status', text: 'No public projects to show yet.' }));
             return;
         }
-        repos.forEach(r => projectGrid.appendChild(buildCard(r)));
+        repos.forEach(r => { try { projectGrid.appendChild(buildCard(r)); } catch (e) { console.error('Project card failed:', r.name, e); } });
     }
 
     function showProjectError() {

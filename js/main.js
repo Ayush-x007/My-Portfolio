@@ -431,13 +431,14 @@
         endpoint: `https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`,
         max: 6,                  // most cards to show
         hideForks: false,         // set to false to list forked repos as well
-        exclude: [GH_USER, 'Cognifyz-web-developement-internship-all-tasks', 'My-Portfolio'],   // repo names to skip (case-insensitive)
-        featured: ['College-Attendence-App', 'DataMaster-AI', 'AI-Motion-Capture', 'ModVault', 'MarketPulse-Pro'],  // shown first, in this order
+        exclude: [GH_USER, 'Cognifyz-web-developement-internship-all-tasks', 'feedback-ui-design', 'My-Portfolio'],   // repo names to skip (case-insensitive)
+        featured: ['College-Attendence-App', 'DataMaster-AI', 'AI-Motion-Capture', 'ModVault', 'MarketPulse-Pro', '3D-boxes-background-'],  // shown first, in this order
         // local cover images for repos that already have one; everything else gets the GitHub social preview
         covers: {
             'college-attendence-app': 'assets/proj-attendance.webp',
             'datamaster-ai': 'assets/proj-datamaster.webp',
             'ai-motion-capture': 'assets/proj-motion.webp',
+            'modvault': 'assets/proj-modvault.png',
             'marketpulse-pro': 'assets/proj-marketpulse.webp'
         },
         cacheKey: 'ghRepos:' + GH_USER,

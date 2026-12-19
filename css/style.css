@@ -760,3 +760,8 @@ button.read-more { background: none; border: 0; cursor: pointer; font: inherit; 
 .reader-body .post-links a:hover { box-shadow: 0 0 24px rgba(52, 230, 160, 0.5); transform: translateY(-2px); }
 .reader-panel .lb-close { position: absolute; top: 1rem; right: 1rem; }
 .blog-card .post-meta { flex: none; }
+
+
+/* projects: loading / empty / error message while cards come from GitHub */
+.project-status { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 2.5rem 1rem; }
+.project-status a { color: var(--accent-hi); text-decoration: underline; text-underline-offset: 3px; }

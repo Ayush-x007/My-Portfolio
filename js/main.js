@@ -273,6 +273,7 @@
     }
 
     /* ---------- Pointer effects (mouse only) ---------- */
+    let bindTilt = () => {};   // filled in below; also used for cards rendered later
     if (finePointer && !reduced) {
         body.classList.add('has-pointer');
         const portrait = $('.portrait-frame');
@@ -299,7 +300,7 @@
         }, { passive: true });
 
         // Card tilt + light follow
-        $$('[data-tilt]').forEach(card => {
+        bindTilt = card => {
             card.addEventListener('pointermove', e => {
                 const b = card.getBoundingClientRect();
                 const x = (e.clientX - b.left) / b.width;
@@ -313,7 +314,8 @@
                 card.style.setProperty('--ry', '0deg');
                 card.style.setProperty('--rx', '0deg');
             });
-        });
+        };
+        $$('[data-tilt]').forEach(bindTilt);
 
         // Magnetic buttons and icons
         $$('[data-magnetic]').forEach(el => {
@@ -422,6 +424,149 @@
         if (e.target === reader || e.target.closest('#readerClose')) closePost();
     });
     addEventListener('keydown', e => { if (e.key === 'Escape') closePost(); });
+
+    /* ---------- Projects: built from the GitHub API ---------- */
+    const GH_USER = 'Ayush-x007';
+    const PROJECTS = {
+        endpoint: `https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`,
+        max: 6,                  // most cards to show
+        hideForks: false,         // set to false to list forked repos as well
+        exclude: [GH_USER, 'Cognifyz-web-developement-internship-all-tasks', 'My-Portfolio'],   // repo names to skip (case-insensitive)
+        featured: ['College-Attendence-App', 'DataMaster-AI', 'AI-Motion-Capture', 'ModVault', 'MarketPulse-Pro'],  // shown first, in this order
+        // local cover images for repos that already have one; everything else gets the GitHub social preview
+        covers: {
+            'college-attendence-app': 'assets/proj-attendance.webp',
+            'datamaster-ai': 'assets/proj-datamaster.webp',
+            'ai-motion-capture': 'assets/proj-motion.webp',
+            'marketpulse-pro': 'assets/proj-marketpulse.webp'
+        },
+        cacheKey: 'ghRepos:' + GH_USER,
+        cacheMinutes: 5         // GitHub allows only 60 anonymous requests per hour per visitor
+    };
+
+    const projectGrid = $('#projectGrid');
+    const projectStatus = $('#projectStatus');
+
+    function el(tag, props = {}, kids = []) {
+        const n = document.createElement(tag);
+        Object.entries(props).forEach(([k, v]) => {
+            if (k === 'text') n.textContent = v;
+            else if (k === 'class') n.className = v;
+            else n.setAttribute(k, v);
+        });
+        kids.forEach(k => n.appendChild(k));
+        return n;
+    }
+
+    const prettyName = name => name.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+        .replace(/\b([a-z])/g, (_, c) => c.toUpperCase());
+
+    function liveUrl(repo) {
+        let u = (repo.homepage || '').trim();
+        if (!u) return '';
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        try { return new URL(u).href; } catch { return ''; }
+    }
+
+    function repoTags(repo) {
+        const seen = new Set();
+        const out = [];
+        [(repo.language || []).map(t => t.replace(/-/g, ' '))].forEach(t => {
+            if (!t) return;
+            const k = t.toLowerCase();
+            if (seen.has(k)) return;
+            seen.add(k);
+            out.push(t);
+        });
+        return out.slice(0, 5);
+    }
+
+    function pickRepos(all) {
+        const ex = PROJECTS.exclude.map(n => n.toLowerCase());
+        const feat = PROJECTS.featured.map(n => n.toLowerCase());
+        const rank = r => { const i = feat.indexOf(r.name.toLowerCase()); return i === -1 ? feat.length : i; };
+        return all
+            .filter(r => !r.archived && !ex.includes(r.name.toLowerCase()) && !(PROJECTS.hideForks && r.fork && rank(r) === feat.length))
+            .sort((a, b) => rank(a) - rank(b) || new Date(b.pushed_at) - new Date(a.pushed_at))
+            .slice(0, PROJECTS.max);
+    }
+
+    function buildCard(repo) {
+        const title = prettyName(repo.name);
+        const cover = PROJECTS.covers[repo.name.toLowerCase()]
+            || `https://opengraph.githubassets.com/1/${GH_USER}/${encodeURIComponent(repo.name)}`;
+
+        const img = el('img', { src: cover, alt: `${title} cover`, loading: 'lazy' });
+        img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
+
+        const tags = el('ul', { class: 'tags' }, repoTags(repo).map(t => el('li', { text: t })));
+
+        const links = el('div', { class: 'project-links' });
+        const live = liveUrl(repo);
+        if (live) links.appendChild(el('a', { href: live, target: '_blank', rel: 'noopener', text: 'Live' }));
+        links.appendChild(el('a', { href: repo.html_url, target: '_blank', rel: 'noopener', class: 'ghost', text: 'Code source' }));
+
+        const bodyKids = [];
+        if (tags.children.length) bodyKids.push(tags);
+        bodyKids.push(
+            el('h3', { text: title }),
+            el('p', { text: repo.description || 'Project details coming soon. The full code is on GitHub.' }),
+            links
+        );
+
+        const card = el('article', { class: 'project-card', 'data-tilt': '' }, [
+            el('div', { class: 'project-image' }, [img]),
+            el('div', { class: 'project-body' }, bodyKids)
+        ]);
+        bindTilt(card);
+        return card;
+    }
+
+    function renderProjects(all) {
+        const repos = pickRepos(all);
+        projectGrid.setAttribute('aria-busy', 'false');
+        projectGrid.textContent = '';
+        if (!repos.length) {
+            projectGrid.appendChild(el('p', { class: 'project-status', text: 'No public projects to show yet.' }));
+            return;
+        }
+        repos.forEach(r => projectGrid.appendChild(buildCard(r)));
+    }
+
+    function showProjectError() {
+        projectGrid.setAttribute('aria-busy', 'false');
+        projectGrid.textContent = '';
+        const msg = el('p', { class: 'project-status' });
+        msg.appendChild(document.createTextNode('Projects could not be loaded right now. '));
+        msg.appendChild(el('a', { href: `https://github.com/${GH_USER}?tab=repositories`, target: '_blank', rel: 'noopener', text: 'See them all on GitHub' }));
+        msg.appendChild(document.createTextNode('.'));
+        projectGrid.appendChild(msg);
+    }
+
+    function readCache(allowStale) {
+        try {
+            const c = JSON.parse(sessionStorage.getItem(PROJECTS.cacheKey) || 'null');
+            if (c && Array.isArray(c.data) && (allowStale || Date.now() - c.t < PROJECTS.cacheMinutes * 60000)) return c.data;
+        } catch { /* storage blocked or corrupt: ignore */ }
+        return null;
+    }
+
+    async function loadProjects() {
+        const fresh = readCache(false);
+        if (fresh) { renderProjects(fresh); return; }
+        try {
+            const res = await fetch(PROJECTS.endpoint, { headers: { Accept: 'application/vnd.github+json' } });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!Array.isArray(data)) throw new Error('Unexpected response');
+            try { sessionStorage.setItem(PROJECTS.cacheKey, JSON.stringify({ t: Date.now(), data })); } catch { /* ignore */ }
+            renderProjects(data);
+        } catch {
+            const stale = readCache(true);
+            if (stale) renderProjects(stale); else showProjectError();
+        }
+    }
+    loadProjects();
 
     /* ---------- Live GitHub numbers (falls back to the printed ones) ---------- */
     fetch('https://api.github.com/users/Ayush-x007')

@@ -114,56 +114,8 @@
             <div class="screen-inner">
                 <h2 class="screen-title" id="projects-title"><span class="mask"><span>My project</span></span></h2>
 
-                <div class="project-grid">
-                    <article class="project-card" data-tilt>
-                        <div class="project-image"><img src="assets/proj-attendance.webp" alt="College Attendance App cover" loading="lazy"></div>
-                        <div class="project-body">
-                            <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li><li>PostgreSQL</li></ul>
-                            <h3>College Attendance App</h3>
-                            <p>A cross-platform mobile app that makes logging and monitoring college attendance quick and error-free. Records sync in real time to a Supabase PostgreSQL backend, and one Flutter codebase runs on both Android and iOS with a clean interface built for educators and administrators.</p>
-                            <div class="project-links">
-                                <a href="https://github.com/Ayush-x007/College-Attendence-App/releases/latest" target="_blank" rel="noopener">Download APK</a>
-                                <a href="https://github.com/Ayush-x007/College-Attendence-App" target="_blank" rel="noopener" class="ghost">Code source</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-tilt>
-                        <div class="project-image"><img src="assets/proj-datamaster.webp" alt="DataMaster AI screenshot" loading="lazy"></div>
-                        <div class="project-body">
-                            <ul class="tags"><li>Python</li><li>Flask</li><li>Pandas</li><li>OCR API</li><li>Tailwind CSS</li></ul>
-                            <h3>DataMaster AI</h3>
-                            <p>A full-stack web app that removes manual data entry. It reads images, scanned documents and messy spreadsheets with cloud OCR, cleans the result automatically and exports it to 7 formats, or appends it safely to an existing Excel or CSV file. Built with Ashmit Prusty: he handled the backend and AI integration, I built the frontend and deployed it to the cloud.</p>
-                            <div class="project-links">
-                                <a href="https://data-bot-web-h7c4.onrender.com" target="_blank" rel="noopener">Live</a>
-                                <a href="https://github.com/Ayush-x007/Data-bot-web" target="_blank" rel="noopener" class="ghost">Code source</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-tilt>
-                        <div class="project-image"><img src="assets/proj-motion.webp" alt="AI Motion Capture cover" loading="lazy"></div>
-                        <div class="project-body">
-                            <ul class="tags"><li>React</li><li>MediaPipe</li><li>FastAPI</li><li>MongoDB</li><li>three.js</li></ul>
-                            <h3>AI Motion Capture</h3>
-                            <p>Turns a plain webcam recording into a 3D animation. MediaPipe tracks the body in the browser, then a FastAPI backend smooths the data, works out joint rotations with NumPy and SciPy, and exports a .bvh file that plays back in a live three.js preview. A team project.</p>
-                            <div class="project-links">
-                                <a href="https://github.com/ashmitprusty/AI-Motion-Capture" target="_blank" rel="noopener">Code source</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-tilt>
-                        <div class="project-image"><img src="assets/proj-marketpulse.webp" alt="MarketPulse Pro website design cover" loading="lazy"></div>
-                        <div class="project-body">
-                            <ul class="tags"><li>UI/UX</li><li>Figma</li><li>Canva</li><li>Prototyping</li></ul>
-                            <h3>MarketPulse Pro</h3>
-                            <p>End-to-end UI/UX design of a conversion-focused marketing website. Started with competitor analysis and user research, then built high-fidelity wireframes and interactive prototypes tuned for stronger engagement and clearer calls to action.</p>
-                            <div class="project-links">
-                                <a href="https://starlord2083-ayush.my.canva.site/marketpulsepro-com" target="_blank" rel="noopener">View design</a>
-                            </div>
-                        </div>
-                    </article>
+                <div class="project-grid" id="projectGrid" aria-live="polite" aria-busy="true">
+                    <p class="project-status" id="projectStatus">Loading projects from GitHub...</p>
                 </div>
 
                 <aside class="github-strip" aria-label="GitHub">
